@@ -1,25 +1,20 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
-         http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
-         version="3.1">
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<html>
 
-    <display-name>Archetype Created Web Application</display-name>
-    <!-- 配置web应用的初始化参数 -->
-    <context-param>
-        <param-name>url</param-name>
-        <param-value>jdbc:mysql://localhost:3306/mybatis</param-value>
-    </context-param>
-
-    <servlet>
-        <servlet-name>HelloServlet</servlet-name>
-        <servlet-class>com.davidniu.servlet.HelloServlet</servlet-class>
-    </servlet>
-    <!-- 一个 servlet 对应一个 mapping 映射 -->
-    <servlet-mapping>
-        <servlet-name>HelloServlet</servlet-name>
-        <!-- 请求路径 -->
-        <url-pattern>/hello</url-pattern>
-    </servlet-mapping>
-</web-app>
+<head>
+    <title>登  录</title>
+</head>
+<body>
+<h1>登  录</h1>
+<div>
+    <%-- 这里提交的路径需要项目的路径 --%>
+    <form action="${pageContext.request.contextPath}/req" method="post">
+        <label for="name">用户名:</label>
+        <input type="text" name="username" required></br>
+        <label for="password">密  码:</label>
+        <input type="password" name="password" required>
+        <input type="submit" value="Submit">
+    </form>
+</div>
+</body>
+</html>
